@@ -1,10 +1,24 @@
 `timescale 1ns/1ps
 module tb_top;
 
+logic clk;
+logic rst_n;
+logic [31:0] intr;
 
-top top();
+top top(/*autoinst*/
+	// Inputs
+	.clk				(clk),
+	.intr				(intr[31:0]),
+	.rst_n				(rst_n));
 
-reg clk;
+
+initial begin
+  rst_n = 0;
+  intr = 0;
+  #100;
+   rst_n = 1;
+end
+
 initial begin
   forever begin
     #5 clk = ~clk;

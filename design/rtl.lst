@@ -1,1 +1,8 @@
+./noc/rtl/rtl.ClockManagerCell.v
+./noc/rtl/noc_bus.v
+./noc_bus_wrapper.v
+./axi_sram_wrapper.v
+./VexRiscv_IAdapter.v
+./VexRiscv_Linux.v
+./VexRiscv_Wrapper.v
 ./top.v

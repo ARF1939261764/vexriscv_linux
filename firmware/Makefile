@@ -5,7 +5,7 @@ TESTNAME = smoke
 # 可执行文件名
 TARGET = main
 
-ARCH = ima
+ARCH = imac
 ABI = ilp32
 
 # gcc类型

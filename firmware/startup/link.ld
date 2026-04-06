@@ -8,7 +8,7 @@ OUTPUT_ARCH( "riscv" )
 ENTRY(_start)
 
 MEMORY {
-  RAM (rwx) : ORIGIN = 0x60000000, LENGTH = 64K
+  RAM (rwx) : ORIGIN = 0x40000000, LENGTH = 64K
 }
 
 STACK_SIZE = 1024;

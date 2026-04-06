@@ -8,7 +8,7 @@ TOP := tb_top
 C_CODE_DIR := ${prj_dir}/firmware
 
 #FILELIST
-FILELIST += -F ../../design/rtl.lst
+FILELIST += -F ../../design/rtl.sim.lst
 FILELIST += -F ../../sim//tb/tb.lst
 
 DEFINE += +define+CLOCK_PERIOD=1
@@ -16,6 +16,7 @@ DEFINE += +define+PRINTF_COND=0
 
 #VCS_FLAGS
 VCS_FLAGS :=	\
+	-debug_acc+pp+dmptf\
   -full64 +v2k                     \
 	-sverilog                                                                     \
 	+notimingcheck                                                                \
