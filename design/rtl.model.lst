@@ -1,0 +1,2 @@
+../sim/model/axi_sram_64/axi_sram_64.v
+../sim/model/axi_sram_64/blk_mem_gen_v8_4.v

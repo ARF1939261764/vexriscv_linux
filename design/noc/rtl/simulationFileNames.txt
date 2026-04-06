@@ -1,0 +1,2 @@
+/home/tangf/work/01_vexriscv/vexriscv_linux/design/noc/rtl/rtl.ClockManagerCell.v
+/home/tangf/work/01_vexriscv/vexriscv_linux/design/noc/rtl/noc_bus.v

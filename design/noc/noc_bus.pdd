@@ -1,0 +1,350 @@
+<object date="2026.04.06" kind="project" name="" savedWithFlexNoCrev="5.3.0" v="5.3.0r186A">
+  <object disabled="0" kind="switchBasedArchitecture" name="Architecture" origin="(project:Specification)">
+    <properties>
+      <entry key="datapathRoute">
+        <entry key="(switchBasedArchitecture:cpu_dbus_axi_mst/I/0)">
+          <entry key="(switchBasedArchitecture:mem_axi_slv/T/0)">
+            <entry key="requestPath">
+              <entry key="0" value="(switchBasedArchitecture:Switch)"/>
+            </entry>
+            <entry key="responsePath">
+              <entry key="0" value="(switchBasedArchitecture:SwitchResp)"/>
+            </entry>
+          </entry>
+        </entry>
+        <entry key="(switchBasedArchitecture:cpu_ibus_axi_mst/I/0)">
+          <entry key="(switchBasedArchitecture:mem_axi_slv/T/0)">
+            <entry key="requestPath">
+              <entry key="0" value="(switchBasedArchitecture:Switch)"/>
+            </entry>
+            <entry key="responsePath">
+              <entry key="0" value="(switchBasedArchitecture:SwitchResp)"/>
+            </entry>
+          </entry>
+        </entry>
+      </entry>
+    </properties>
+    <object disabled="0" kind="dtpSwitch" name="Switch">
+      <properties>
+        <entry key="common">
+          <entry key="clock" value="(switchBasedArchitecture:mainRegime/Cm/root)"/>
+        </entry>
+        <entry key="datapath">
+          <entry key="serialization">
+            <entry key="headerPenalty" value="NONE"/>
+            <entry key="nBytePerWord" value="4"/>
+          </entry>
+        </entry>
+      </properties>
+    </object>
+    <object disabled="0" kind="dtpSwitch" name="SwitchResp">
+      <properties>
+        <entry key="common">
+          <entry key="clock" value="(switchBasedArchitecture:mainRegime/Cm/root)"/>
+          <entry key="module" value="None"/>
+        </entry>
+        <entry key="datapath">
+          <entry key="serialization">
+            <entry key="headerPenalty" value="NONE"/>
+            <entry key="nBytePerWord" value="4"/>
+          </entry>
+        </entry>
+      </properties>
+    </object>
+    <shadow name="clk">
+      <properties/>
+    </shadow>
+    <shadow name="cpu_dbus_axi_mst">
+      <properties/>
+      <shadow name="I">
+        <properties>
+          <entry key="datapath">
+            <entry key="performance">
+              <entry key="nPendingOrderId" value="1"/>
+              <entry key="nPendingTrans" value="2"/>
+            </entry>
+          </entry>
+        </properties>
+        <shadow name="0">
+          <properties/>
+          <shadow name="0">
+            <properties/>
+          </shadow>
+        </shadow>
+      </shadow>
+    </shadow>
+    <shadow name="cpu_ibus_axi_mst">
+      <properties/>
+      <shadow name="I">
+        <properties>
+          <entry key="datapath">
+            <entry key="performance">
+              <entry key="nPendingOrderId" value="1"/>
+              <entry key="nPendingTrans" value="2"/>
+            </entry>
+          </entry>
+        </properties>
+        <shadow name="0">
+          <properties/>
+          <shadow name="0">
+            <properties/>
+          </shadow>
+        </shadow>
+      </shadow>
+    </shadow>
+    <shadow name="mainRegime">
+      <properties/>
+      <shadow name="Cm">
+        <properties/>
+        <shadow name="root">
+          <properties/>
+        </shadow>
+      </shadow>
+    </shadow>
+    <shadow name="mem_axi_slv">
+      <properties/>
+      <shadow name="T">
+        <properties>
+          <entry key="datapath">
+            <entry key="performance">
+              <entry key="nPendingTrans" value="2"/>
+            </entry>
+          </entry>
+        </properties>
+        <shadow name="0">
+          <properties/>
+          <shadow name="0">
+            <properties/>
+          </shadow>
+        </shadow>
+      </shadow>
+    </shadow>
+    <shadow name="rst_n">
+      <properties/>
+    </shadow>
+  </object>
+  <object disabled="0" kind="exportOption" name="ExportOption">
+    <properties>
+      <entry key="exportOption" value="Verilog">
+        <entry key="files" value="SingleFile"/>
+        <entry key="simulator" value="VCS"/>
+        <entry key="timeScale" value="#1ns/1ps"/>
+        <entry key="topLevelName" value="#noc_bus"/>
+      </entry>
+    </properties>
+  </object>
+  <object disabled="0" kind="specification" name="Specification">
+    <properties>
+      <entry key="connectivity">
+        <entry key="(specification:cpu_ibus_axi_mst/I/0)">
+          <entry key="(specification:mem_axi_slv/T/0)" value="True"/>
+        </entry>
+        <entry key="(specification:cpu_dbus_axi_mst/I/0)">
+          <entry key="(specification:mem_axi_slv/T/0)" value="True"/>
+        </entry>
+      </entry>
+      <entry key="dependencies">
+        <entry key="primary">
+          <entry key="(specification:cpu_dbus_axi_mst)" value="True"/>
+          <entry key="(specification:cpu_ibus_axi_mst)" value="True"/>
+          <entry key="(specification:mem_axi_slv)" value="True"/>
+        </entry>
+      </entry>
+    </properties>
+    <object disabled="0" kind="port" name="clk">
+      <properties>
+        <entry key="type" value="Clock"/>
+      </properties>
+    </object>
+    <object disabled="0" kind="socket" name="cpu_dbus_axi_mst">
+      <properties>
+        <entry key="clock" value="(specification:mainRegime/Cm/root)"/>
+        <entry key="protocol" value="AXI">
+          <entry key="enWrite" value="True"/>
+          <entry key="signalNameFormat" value="693"/>
+          <entry key="version" value="AXI4"/>
+          <entry key="wData" value="32"/>
+          <entry key="wId" value="8"/>
+          <entry key="wLen" value="8"/>
+          <entry key="wQos" value="4"/>
+        </entry>
+      </properties>
+      <object disabled="0" kind="initiator" name="I">
+        <properties/>
+        <object disabled="0" kind="flow" name="0">
+          <properties/>
+          <object disabled="0" kind="mapping" name="0">
+            <properties>
+              <entry key="globalAddress" value="0x0"/>
+              <entry key="localAddress" value="0x0"/>
+              <entry key="mask" value="4294967295"/>
+            </properties>
+          </object>
+        </object>
+      </object>
+    </object>
+    <object disabled="0" kind="socket" name="cpu_ibus_axi_mst">
+      <properties>
+        <entry key="clock" value="(specification:mainRegime/Cm/root)"/>
+        <entry key="protocol" value="AXI">
+          <entry key="enWrite" value="False"/>
+          <entry key="signalNameFormat" value="693"/>
+          <entry key="version" value="AXI4"/>
+          <entry key="wData" value="32"/>
+          <entry key="wId" value="8"/>
+          <entry key="wLen" value="8"/>
+          <entry key="wQos" value="4"/>
+        </entry>
+      </properties>
+      <object disabled="0" kind="initiator" name="I">
+        <properties/>
+        <object disabled="0" kind="flow" name="0">
+          <properties/>
+          <object disabled="0" kind="mapping" name="0">
+            <properties>
+              <entry key="globalAddress" value="0x0"/>
+              <entry key="localAddress" value="0x0"/>
+              <entry key="mask" value="4294967295"/>
+            </properties>
+          </object>
+        </object>
+      </object>
+    </object>
+    <object disabled="0" kind="clockRegime" name="mainRegime">
+      <properties>
+        <entry key="frequency" value="200000000.0"/>
+      </properties>
+      <object disabled="0" kind="clockManager" name="Cm">
+        <properties>
+          <entry key="internalLvl">
+            <entry key="mainSignals">
+              <entry key="resetN" value="(specification:rst_n)"/>
+              <entry key="rootClock" value="(specification:clk)"/>
+            </entry>
+          </entry>
+        </properties>
+        <object disabled="0" kind="clock" name="root">
+          <properties>
+            <entry key="type" value="Root"/>
+          </properties>
+        </object>
+      </object>
+    </object>
+    <object disabled="0" kind="socket" name="mem_axi_slv">
+      <properties>
+        <entry key="clock" value="(specification:mainRegime/Cm/root)"/>
+        <entry key="protocol" value="AXI">
+          <entry key="signalNameFormat" value="693"/>
+          <entry key="version" value="AXI4"/>
+          <entry key="wAddr" value="32"/>
+          <entry key="wData" value="64"/>
+          <entry key="wLen" value="8"/>
+        </entry>
+        <entry key="userMapping">
+          <entry key="ARCache">
+            <entry key="specials">
+              <entry key="CONST_0" value="#0,1,2,3"/>
+              <entry key="CONST_1" value="#"/>
+            </entry>
+          </entry>
+          <entry key="AWCache">
+            <entry key="specials">
+              <entry key="CONST_0" value="#0,1,2,3"/>
+              <entry key="CONST_1" value="#"/>
+            </entry>
+          </entry>
+          <entry key="Prot">
+            <entry key="specials">
+              <entry key="CONST_0" value="#0,1,2"/>
+              <entry key="CONST_1" value="#"/>
+            </entry>
+          </entry>
+        </entry>
+      </properties>
+      <object disabled="0" kind="target" name="T">
+        <properties/>
+        <object disabled="0" kind="flow" name="0">
+          <properties/>
+          <object disabled="0" kind="mapping" name="0">
+            <properties>
+              <entry key="globalAddress" value="1073741824"/>
+              <entry key="localAddress" value="0x0"/>
+              <entry key="mask" value="1073741823"/>
+            </properties>
+          </object>
+        </object>
+      </object>
+    </object>
+    <object disabled="0" kind="port" name="rst_n">
+      <properties>
+        <entry key="type" value="ResetN">
+          <entry key="deassertion" value="Deassertion while all clocks are off"/>
+        </entry>
+      </properties>
+    </object>
+  </object>
+  <object disabled="0" kind="switchBasedStructure" name="Structure" origin="(project:Architecture)">
+    <properties>
+      <entry key="globals">
+        <entry key="clockGatingAlgorithm" value="NoClockGating"/>
+      </entry>
+    </properties>
+    <shadow name="Switch">
+      <properties/>
+    </shadow>
+    <shadow name="SwitchResp">
+      <properties/>
+    </shadow>
+    <shadow name="clk">
+      <properties/>
+    </shadow>
+    <shadow name="cpu_dbus_axi_mst">
+      <properties/>
+      <shadow name="I">
+        <properties/>
+        <shadow name="0">
+          <properties/>
+          <shadow name="0">
+            <properties/>
+          </shadow>
+        </shadow>
+      </shadow>
+    </shadow>
+    <shadow name="cpu_ibus_axi_mst">
+      <properties/>
+      <shadow name="I">
+        <properties/>
+        <shadow name="0">
+          <properties/>
+          <shadow name="0">
+            <properties/>
+          </shadow>
+        </shadow>
+      </shadow>
+    </shadow>
+    <shadow name="mainRegime">
+      <properties/>
+      <shadow name="Cm">
+        <properties/>
+        <shadow name="root">
+          <properties/>
+        </shadow>
+      </shadow>
+    </shadow>
+    <shadow name="mem_axi_slv">
+      <properties/>
+      <shadow name="T">
+        <properties/>
+        <shadow name="0">
+          <properties/>
+          <shadow name="0">
+            <properties/>
+          </shadow>
+        </shadow>
+      </shadow>
+    </shadow>
+    <shadow name="rst_n">
+      <properties/>
+    </shadow>
+  </object>
+</object>
